@@ -23,6 +23,7 @@ export type Database = {
           tree_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -60,6 +61,7 @@ export type Database = {
           security_question: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -94,9 +96,10 @@ export type Database = {
           is_favorite: boolean
           is_template: boolean
           title: string
-          tree_data: Json
+          tree_data: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           category: string
@@ -108,7 +111,7 @@ export type Database = {
           is_favorite?: boolean
           is_template?: boolean
           title: string
-          tree_data?: Json
+          tree_data?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -122,7 +125,7 @@ export type Database = {
           is_favorite?: boolean
           is_template?: boolean
           title?: string
-          tree_data?: Json
+          tree_data?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -134,6 +137,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
