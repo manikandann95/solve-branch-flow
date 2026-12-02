@@ -50,6 +50,34 @@ export type Database = {
           },
         ]
       }
+      password_history: {
+        Row: {
+          created_at: string
+          id: string
+          iterations: number
+          password_hash: string
+          salt: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          iterations: number
+          password_hash: string
+          salt: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          iterations?: number
+          password_hash?: string
+          salt?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null

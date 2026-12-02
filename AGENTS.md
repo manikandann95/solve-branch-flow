@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+Password history is stored in a service-role-only table and checked by authenticated server functions, so users cannot read or bypass it through the database API.

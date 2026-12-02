@@ -8,6 +8,13 @@
       "when": 1791000388935,
       "tag": "0000_add_security_question_to_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796184181650,
+      "tag": "0001_add_password_history",
+      "breakpoints": true
     }
   ]
 }
