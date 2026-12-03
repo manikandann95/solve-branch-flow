@@ -9,6 +9,16 @@ import { toast } from "sonner";
 import type { User } from "@supabase/supabase-js";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
+  head: () => ({
+    meta: [
+      { title: "Dashboard | TroubleshootFlow" },
+      { name: "description", content: "Review your troubleshooting trees, recent work, and IT issue categories in TroubleshootFlow." },
+      { property: "og:title", content: "Dashboard | TroubleshootFlow" },
+      { property: "og:description", content: "Review your troubleshooting trees, recent work, and IT issue categories in TroubleshootFlow." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Dashboard,
 });
 

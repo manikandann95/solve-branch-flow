@@ -15,6 +15,16 @@ const searchSchema = z.object({ category: z.string().optional() });
 
 export const Route = createFileRoute("/_authenticated/templates")({
   validateSearch: searchSchema,
+  head: () => ({
+    meta: [
+      { title: "IT Troubleshooting Templates | TroubleshootFlow" },
+      { name: "description", content: "Browse pre-built diagnostic decision trees for Windows, Entra, Server, and Active Directory support." },
+      { property: "og:title", content: "IT Troubleshooting Templates | TroubleshootFlow" },
+      { property: "og:description", content: "Browse pre-built diagnostic decision trees for Windows, Entra, Server, and Active Directory support." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: TemplatesPage,
 });
 

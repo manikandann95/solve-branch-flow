@@ -5,6 +5,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "TroubleshootFlow | IT Troubleshooting Decision Trees" },
+      { name: "description", content: "Create and follow practical IT troubleshooting decision trees for Windows, Entra, Server, and Active Directory issues." },
+      { property: "og:title", content: "TroubleshootFlow | IT Troubleshooting Decision Trees" },
+      { property: "og:description", content: "Create and follow practical IT troubleshooting decision trees for Windows, Entra, Server, and Active Directory issues." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Landing,
 });
 

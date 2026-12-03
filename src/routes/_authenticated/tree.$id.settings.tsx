@@ -13,6 +13,16 @@ import { CATEGORY_META } from "@/lib/tree-types";
 import { ArrowLeft, Copy, Trash2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/tree/$id/settings")({
+  head: () => ({
+    meta: [
+      { title: "Decision Tree Settings | TroubleshootFlow" },
+      { name: "description", content: "Update a troubleshooting tree’s title, description, support category, and difficulty." },
+      { property: "og:title", content: "Decision Tree Settings | TroubleshootFlow" },
+      { property: "og:description", content: "Update a troubleshooting tree’s title, description, support category, and difficulty." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Settings,
 });
 

@@ -6,6 +6,16 @@ import { CATEGORY_META, type Category } from "@/lib/tree-types";
 import type { User } from "@supabase/supabase-js";
 
 export const Route = createFileRoute("/_authenticated/favorites")({
+  head: () => ({
+    meta: [
+      { title: "Favorite Trees | TroubleshootFlow" },
+      { name: "description", content: "Open the troubleshooting decision trees you saved as favorites in your TroubleshootFlow workspace." },
+      { property: "og:title", content: "Favorite Trees | TroubleshootFlow" },
+      { property: "og:description", content: "Open the troubleshooting decision trees you saved as favorites in your TroubleshootFlow workspace." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Favorites,
 });
 

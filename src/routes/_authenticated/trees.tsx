@@ -11,6 +11,16 @@ import { useState } from "react";
 import type { User } from "@supabase/supabase-js";
 
 export const Route = createFileRoute("/_authenticated/trees")({
+  head: () => ({
+    meta: [
+      { title: "My Troubleshooting Trees | TroubleshootFlow" },
+      { name: "description", content: "Search, organize, and continue building the troubleshooting decision trees in your workspace." },
+      { property: "og:title", content: "My Troubleshooting Trees | TroubleshootFlow" },
+      { property: "og:description", content: "Search, organize, and continue building the troubleshooting decision trees in your workspace." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: TreesList,
 });
 

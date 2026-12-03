@@ -10,6 +10,16 @@ import ReactMarkdown from "react-markdown";
 import { Card } from "@/components/ui/card";
 
 export const Route = createFileRoute("/_authenticated/tree/$id/navigate")({
+  head: () => ({
+    meta: [
+      { title: "Guided Troubleshooting | TroubleshootFlow" },
+      { name: "description", content: "Follow an IT decision tree step by step to diagnose symptoms and reach a resolution." },
+      { property: "og:title", content: "Guided Troubleshooting | TroubleshootFlow" },
+      { property: "og:description", content: "Follow an IT decision tree step by step to diagnose symptoms and reach a resolution." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: NavigatePage,
 });
 

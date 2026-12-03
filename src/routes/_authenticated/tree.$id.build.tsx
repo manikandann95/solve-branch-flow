@@ -20,6 +20,16 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/tree/$id/build")({
+  head: () => ({
+    meta: [
+      { title: "Decision Tree Builder | TroubleshootFlow" },
+      { name: "description", content: "Build and edit an IT troubleshooting decision tree with connected steps, checks, and resolutions." },
+      { property: "og:title", content: "Decision Tree Builder | TroubleshootFlow" },
+      { property: "og:description", content: "Build and edit an IT troubleshooting decision tree with connected steps, checks, and resolutions." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: BuildPage,
 });
 

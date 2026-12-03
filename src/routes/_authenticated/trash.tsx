@@ -8,6 +8,16 @@ import { Trash2, RotateCcw } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 
 export const Route = createFileRoute("/_authenticated/trash")({
+  head: () => ({
+    meta: [
+      { title: "Deleted Trees | TroubleshootFlow" },
+      { name: "description", content: "Review and restore troubleshooting trees moved to the trash, or remove them permanently." },
+      { property: "og:title", content: "Deleted Trees | TroubleshootFlow" },
+      { property: "og:description", content: "Review and restore troubleshooting trees moved to the trash, or remove them permanently." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Trash,
 });
 
