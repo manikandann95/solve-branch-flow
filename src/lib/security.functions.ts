@@ -178,7 +178,13 @@ export const changeOwnPassword = createServerFn({ method: "POST" })
     }
 
     for (const entry of history) {
-      if (await passwordMatchesHistoryEntry(data.newPassword, entry)) {
+      let matchesHistory: boolean;
+      try {
+        matchesHistory = await passwordMatchesHistoryEntry(data.newPassword, entry);
+      } catch {
+        throw new Error("Password history is unavailable. Please try again.");
+      }
+      if (matchesHistory) {
         throw new Error("You cannot reuse any of your previous three passwords.");
       }
     }

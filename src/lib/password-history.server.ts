@@ -68,22 +68,20 @@ export async function passwordMatchesHistoryEntry(
   password: string,
   entry: PasswordHistoryEntry,
 ): Promise<boolean> {
-  if (!isValidIterationCount(entry.iterations)) return false;
+  if (!isValidIterationCount(entry.iterations)) {
+    throw new Error("Invalid password-history hash settings.");
+  }
 
   const salt = fromHex(entry.salt);
   const expectedHash = fromHex(entry.password_hash);
   if (!salt || salt.length < 16 || !expectedHash || expectedHash.length !== PASSWORD_HASH_BITS / 8) {
-    return false;
+    throw new Error("Invalid password-history entry.");
   }
 
-  try {
-    const actualHash = await derivePasswordHash(password, salt, entry.iterations);
-    let difference = 0;
-    for (let index = 0; index < actualHash.length; index += 1) {
-      difference |= (actualHash[index] ?? 0) ^ (expectedHash[index] ?? 0);
-    }
-    return difference === 0;
-  } catch {
-    return false;
+  const actualHash = await derivePasswordHash(password, salt, entry.iterations);
+  let difference = 0;
+  for (let index = 0; index < actualHash.length; index += 1) {
+    difference |= (actualHash[index] ?? 0) ^ (expectedHash[index] ?? 0);
   }
+  return difference === 0;
 }

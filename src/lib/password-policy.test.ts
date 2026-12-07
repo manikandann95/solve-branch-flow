@@ -31,6 +31,18 @@ async function runPasswordPolicyTests() {
     history.map((entry) => passwordMatchesHistoryEntry("Fresh!5Z", entry)),
   );
   assert(!unusedPasswordMatches.includes(true), "A password outside the previous three should not match history.");
+
+  let invalidHistoryRejected = false;
+  try {
+    await passwordMatchesHistoryEntry("Fresh!5Z", {
+      password_hash: "invalid",
+      salt: "invalid",
+      iterations: 600_000,
+    });
+  } catch {
+    invalidHistoryRejected = true;
+  }
+  assert(invalidHistoryRejected, "Invalid history must not be treated as a non-match.");
 }
 
 await runPasswordPolicyTests();
